@@ -13,6 +13,8 @@ import SwiftUI
 /// deep navigation in one tab never affects another. Detail screens (City Detail,
 /// Places) are pushed via the type-safe `Route` enum and are never tab roots.
 struct RootView: View {
+    @Environment(AppEnvironment.self) private var environment
+
     var body: some View {
         TabView {
             ExploreTab()
@@ -31,6 +33,10 @@ struct RootView: View {
                 .tabItem { Label(AppTab.settings.title, systemImage: AppTab.settings.systemImage) }
         }
         .tint(Theme.Color.accent)
+        .task {
+            // Seed first-launch demo data into SwiftData (no-ops once populated).
+            await environment.bootstrap()
+        }
     }
 }
 

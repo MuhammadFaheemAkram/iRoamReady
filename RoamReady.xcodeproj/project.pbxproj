@@ -6,9 +6,28 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		AA00000000000000000000AA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 52F05A8D302371DE00F9C9E5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 52F05A94302371DE00F9C9E5;
+			remoteInfo = RoamReady;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		52F05A95302371DE00F9C9E5 /* RoamReady.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RoamReady.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000A1 /* RoamReadyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RoamReadyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXTargetDependency section */
+		AA00000000000000000000AB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 52F05A94302371DE00F9C9E5 /* RoamReady */;
+			targetProxy = AA00000000000000000000AA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		52F05A97302371DE00F9C9E5 /* RoamReady */ = {
@@ -16,10 +35,22 @@
 			path = RoamReady;
 			sourceTree = "<group>";
 		};
+		AA00000000000000000000A2 /* RoamReadyTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RoamReadyTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		52F05A92302371DE00F9C9E5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000A5 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +64,7 @@
 			isa = PBXGroup;
 			children = (
 				52F05A97302371DE00F9C9E5 /* RoamReady */,
+				AA00000000000000000000A2 /* RoamReadyTests */,
 				52F05A96302371DE00F9C9E5 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +73,7 @@
 			isa = PBXGroup;
 			children = (
 				52F05A95302371DE00F9C9E5 /* RoamReady.app */,
+				AA00000000000000000000A1 /* RoamReadyTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +103,29 @@
 			productReference = 52F05A95302371DE00F9C9E5 /* RoamReady.app */;
 			productType = "com.apple.product-type.application";
 		};
+		AA00000000000000000000A3 /* RoamReadyTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA00000000000000000000A7 /* Build configuration list for PBXNativeTarget "RoamReadyTests" */;
+			buildPhases = (
+				AA00000000000000000000A4 /* Sources */,
+				AA00000000000000000000A5 /* Frameworks */,
+				AA00000000000000000000A6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA00000000000000000000AB /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AA00000000000000000000A2 /* RoamReadyTests */,
+			);
+			name = RoamReadyTests;
+			packageProductDependencies = (
+			);
+			productName = RoamReadyTests;
+			productReference = AA00000000000000000000A1 /* RoamReadyTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +138,10 @@
 				TargetAttributes = {
 					52F05A94302371DE00F9C9E5 = {
 						CreatedOnToolsVersion = 26.6;
+					};
+					AA00000000000000000000A3 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 52F05A94302371DE00F9C9E5;
 					};
 				};
 			};
@@ -100,6 +160,7 @@
 			projectRoot = "";
 			targets = (
 				52F05A94302371DE00F9C9E5 /* RoamReady */,
+				AA00000000000000000000A3 /* RoamReadyTests */,
 			);
 		};
 /* End PBXProject section */
@@ -112,10 +173,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AA00000000000000000000A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		52F05A91302371DE00F9C9E5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000A4 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -306,6 +381,44 @@
 			};
 			name = Release;
 		};
+		AA00000000000000000000A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = BitFuse.RoamReadyTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RoamReady.app/RoamReady";
+			};
+			name = Debug;
+		};
+		AA00000000000000000000A9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = BitFuse.RoamReadyTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RoamReady.app/RoamReady";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -323,6 +436,15 @@
 			buildConfigurations = (
 				52F05AA1302371DF00F9C9E5 /* Debug */,
 				52F05AA2302371DF00F9C9E5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA00000000000000000000A7 /* Build configuration list for PBXNativeTarget "RoamReadyTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA00000000000000000000A8 /* Debug */,
+				AA00000000000000000000A9 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

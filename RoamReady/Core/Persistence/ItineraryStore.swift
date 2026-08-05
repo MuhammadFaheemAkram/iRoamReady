@@ -1,0 +1,92 @@
+//
+//  ItineraryStore.swift
+//  RoamReady
+//
+//  Created by BitFuse on 05/08/2026.
+//
+
+import Foundation
+import SwiftData
+
+/// Low-level SwiftData access for itineraries and their stops. Full CRUD is
+/// exercised by the Itinerary feature in Phase 5; the foundation lives here.
+@MainActor
+final class ItineraryStore {
+    private let context: ModelContext
+    private let observer: PersistenceObserver
+
+    init(context: ModelContext, observer: PersistenceObserver) {
+        self.context = context
+        self.observer = observer
+    }
+
+    func fetchAll() throws -> [ItineraryEntity] {
+        let descriptor = FetchDescriptor<ItineraryEntity>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)])
+        return try context.fetch(descriptor)
+    }
+
+    func fetch(id: String) throws -> ItineraryEntity? {
+        var descriptor = FetchDescriptor<ItineraryEntity>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        return try context.fetch(descriptor).first
+    }
+
+    @discardableResult
+    func create(id: String, title: String, cityId: String, now: Date) throws -> ItineraryEntity {
+        let entity = ItineraryEntity(id: id, title: title, cityId: cityId, createdAt: now)
+        context.insert(entity)
+        try commit()
+        return entity
+    }
+
+    func addPlace(itineraryId: String, stopId: String, placeId: String, name: String) throws {
+        guard let itinerary = try fetch(id: itineraryId) else { throw AppError.notFound }
+        let nextOrder = (itinerary.places.map(\.order).max() ?? -1) + 1
+        let stop = ItineraryPlaceEntity(id: stopId, placeId: placeId, name: name, isVisited: false, order: nextOrder)
+        stop.itinerary = itinerary
+        itinerary.places.append(stop)
+        try commit()
+    }
+
+    func removePlace(stopId: String) throws {
+        guard let stop = try fetchStop(id: stopId) else { return }
+        context.delete(stop)
+        try commit()
+    }
+
+    func setVisited(stopId: String, isVisited: Bool) throws {
+        guard let stop = try fetchStop(id: stopId) else { throw AppError.notFound }
+        stop.isVisited = isVisited
+        try commit()
+    }
+
+    func reorder(itineraryId: String, orderedStopIds: [String]) throws {
+        guard let itinerary = try fetch(id: itineraryId) else { throw AppError.notFound }
+        let lookup = Dictionary(uniqueKeysWithValues: orderedStopIds.enumerated().map { ($1, $0) })
+        for stop in itinerary.places {
+            if let newOrder = lookup[stop.id] { stop.order = newOrder }
+        }
+        try commit()
+    }
+
+    func delete(id: String) throws {
+        guard let itinerary = try fetch(id: id) else { return }
+        context.delete(itinerary)
+        try commit()
+    }
+
+    private func fetchStop(id: String) throws -> ItineraryPlaceEntity? {
+        var descriptor = FetchDescriptor<ItineraryPlaceEntity>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        return try context.fetch(descriptor).first
+    }
+
+    private func commit() throws {
+        do {
+            try context.save()
+        } catch {
+            throw AppError.persistence(error.localizedDescription)
+        }
+        observer.notifyChange()
+    }
+}
