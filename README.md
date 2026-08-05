@@ -158,7 +158,11 @@ Swift Testing with protocol-based fakes and an in-memory `ModelContainer` — **
 
 ## Screenshots
 
-See [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) for the gallery (and how to capture your own).
+| Explore | City Detail | Places | Sync Center |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/explore.png" width="180" alt="Explore"> | <img src="docs/screenshots/city-detail.png" width="180" alt="City Detail"> | <img src="docs/screenshots/places.png" width="180" alt="Places"> | <img src="docs/screenshots/sync-center.png" width="180" alt="Sync Center"> |
+
+See [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) for the full gallery (including Saved, Itinerary, Settings, and dark mode).
 
 ---
 
