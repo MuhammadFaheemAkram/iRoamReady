@@ -15,6 +15,7 @@ import Foundation
 final class SyncRepositoryImpl: SyncRepository {
     private let cityStore: CityStore
     private let placeStore: PlaceStore
+    private let itineraryStore: ItineraryStore
     private let metadataStore: SyncMetadataStore
     private let cityRepository: CityRepository
     private let placeRepository: PlaceRepository
@@ -29,6 +30,7 @@ final class SyncRepositoryImpl: SyncRepository {
     init(
         cityStore: CityStore,
         placeStore: PlaceStore,
+        itineraryStore: ItineraryStore,
         metadataStore: SyncMetadataStore,
         cityRepository: CityRepository,
         placeRepository: PlaceRepository,
@@ -39,6 +41,7 @@ final class SyncRepositoryImpl: SyncRepository {
     ) {
         self.cityStore = cityStore
         self.placeStore = placeStore
+        self.itineraryStore = itineraryStore
         self.metadataStore = metadataStore
         self.cityRepository = cityRepository
         self.placeRepository = placeRepository
@@ -80,6 +83,15 @@ final class SyncRepositoryImpl: SyncRepository {
         try placeStore.detachSavedFromCities()
         try placeStore.deleteUnsaved()
         try cityStore.deleteAll()
+    }
+
+    func resetDemoData() async throws {
+        // Full wipe — including saved places and itineraries — then re-seed.
+        try itineraryStore.deleteAll()
+        try placeStore.deleteAll()
+        try cityStore.deleteAll()
+        try metadataStore.reset()
+        try await syncAll()
     }
 
     // MARK: - State

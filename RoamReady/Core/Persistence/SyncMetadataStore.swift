@@ -52,6 +52,14 @@ final class SyncMetadataStore {
         try commit()
     }
 
+    /// Clears recorded sync history. Used by "reset demo data".
+    func reset() throws {
+        guard let metadata = try fetch() else { return }
+        metadata.lastSuccessfulSync = nil
+        metadata.lastFailedSync = nil
+        try commit()
+    }
+
     private func commit() throws {
         do {
             try context.save()

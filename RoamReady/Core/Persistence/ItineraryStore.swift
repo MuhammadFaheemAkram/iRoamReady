@@ -75,6 +75,15 @@ final class ItineraryStore {
         try commit()
     }
 
+    /// Deletes every itinerary (and its stops, via cascade). Used by "reset demo
+    /// data".
+    func deleteAll() throws {
+        for itinerary in try fetchAll() {
+            context.delete(itinerary)
+        }
+        try commit()
+    }
+
     private func fetchStop(id: String) throws -> ItineraryPlaceEntity? {
         var descriptor = FetchDescriptor<ItineraryPlaceEntity>(predicate: #Predicate { $0.id == id })
         descriptor.fetchLimit = 1

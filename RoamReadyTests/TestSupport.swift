@@ -107,7 +107,8 @@ final class TestWorld {
         self.itineraryRepository = ItineraryRepositoryImpl(store: itineraryStore, observer: observer, clock: clock)
         self.settingsRepository = SettingsRepositoryImpl(store: settingsStore)
         self.syncRepository = SyncRepositoryImpl(
-            cityStore: cityStore, placeStore: placeStore, metadataStore: metadataStore,
+            cityStore: cityStore, placeStore: placeStore, itineraryStore: itineraryStore,
+            metadataStore: metadataStore,
             cityRepository: cityRepository, placeRepository: placeRepository,
             networkMonitor: networkMonitor, settings: settingsStore, observer: observer, clock: clock
         )

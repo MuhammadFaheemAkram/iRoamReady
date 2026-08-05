@@ -34,7 +34,7 @@ struct RoamButton: View {
                     .font(Theme.Font.headline)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, Theme.Spacing.md)
+            .padding(.all, Theme.Spacing.md)
         }
         .foregroundStyle(foreground)
         .background(background)

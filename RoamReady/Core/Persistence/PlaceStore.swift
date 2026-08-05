@@ -96,6 +96,14 @@ final class PlaceStore {
         try commit()
     }
 
+    /// Deletes every place, including saved ones. Used only by "reset demo data".
+    func deleteAll() throws {
+        for place in try context.fetch(FetchDescriptor<PlaceEntity>()) {
+            context.delete(place)
+        }
+        try commit()
+    }
+
     private func commit() throws {
         do {
             try context.save()

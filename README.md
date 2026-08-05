@@ -124,11 +124,11 @@ xcodebuild build -project RoamReady.xcodeproj -scheme RoamReady -destination 'pl
 
 ## How the Fake API / Demo Data Works
 
-The app never talks to a real backend. A `TravelService` protocol is implemented by `FakeTravelService`, which decodes **bundled JSON**, simulates latency with `Task.sleep`, and offers toggles to simulate errors and an offline network. This is arranged so a real `URLSession` implementation could replace the fake with **no changes to callers**. *(Implemented in Phase 2.)*
+The app never talks to a real backend. A `TravelService` protocol is implemented by `FakeTravelService`, which decodes **bundled JSON**, simulates latency with `Task.sleep`, and offers toggles to simulate errors and an offline network. A `ConnectivityAwareTravelService` decorator ties the fake network toggle to real request failures. This is arranged so a real `URLSession` implementation could replace the fake with **no changes to callers**.
 
 ## How Local Persistence Works
 
-SwiftData `@Model` types are the on-device source of truth. Repositories write API responses into SwiftData and expose reads as `AsyncStream`s, so the UI updates automatically whenever the store changes. *(Implemented from Phase 2 onward.)*
+SwiftData `@Model` types are the on-device source of truth. Repositories write API responses into SwiftData and expose reads as `AsyncStream`s (via a `PersistenceObserver` change bus), so the UI updates automatically whenever the store changes.
 
 ## SwiftData → Core Data Note
 
@@ -138,21 +138,27 @@ SwiftData is a modern Swift-native wrapper built **on top of Core Data**. Each `
 
 ## Testing
 
-Swift Testing with protocol-based fakes and an in-memory `ModelContainer`. Coverage includes cache-status calculation, refresh-writes-to-store, save/unsave, search/filter, sync-state calculation, clear-cache, settings updates, SwiftData CRUD, and ViewModel behavior. *(Added from Phase 2 onward.)*
+Swift Testing with protocol-based fakes and an in-memory `ModelContainer` — **52 tests across 11 suites**. Coverage includes cache-status calculation, refresh-writes-to-store, save/unsave, search/filter, sync-state calculation, clear-cache, settings updates, SwiftData CRUD, and ViewModel behavior. See [docs/TESTING.md](docs/TESTING.md).
 
 ---
 
 ## Documentation
 
-- `docs/PHASE_1_SUMMARY.md` … `docs/PHASE_6_SUMMARY.md` — per-phase learning summaries.
-- `docs/OFFLINE_FIRST.md`, `docs/SYNC_STRATEGY.md`, `docs/CACHE_POLICY.md`, `docs/DATA_MODEL.md` — architecture deep-dives *(Phase 6)*.
-- `docs/ARCHITECTURE.md`, `docs/TESTING.md`, `docs/LEARNING_NOTES.md`, `docs/INTERVIEW_NOTES.md`, `docs/ROADMAP.md` *(finalized in Phase 6)*.
+**Offline-first deep-dives** — start here:
+- [docs/OFFLINE_FIRST.md](docs/OFFLINE_FIRST.md) — the one rule, the read/write paths, how observation works.
+- [docs/SYNC_STRATEGY.md](docs/SYNC_STRATEGY.md) — triggers, `syncAll` sequence, metadata, conflicts.
+- [docs/CACHE_POLICY.md](docs/CACHE_POLICY.md) — fresh/stale/expired/empty and the freshness rule.
+- [docs/DATA_MODEL.md](docs/DATA_MODEL.md) — DTO ↔ entity ↔ domain, entities, SwiftData→Core Data.
+
+**Project**:
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/TESTING.md](docs/TESTING.md), [docs/LEARNING_NOTES.md](docs/LEARNING_NOTES.md), [docs/INTERVIEW_NOTES.md](docs/INTERVIEW_NOTES.md), [docs/ROADMAP.md](docs/ROADMAP.md).
+- Per-phase learning summaries: [`docs/PHASE_1_SUMMARY.md`](docs/PHASE_1_SUMMARY.md) … [`docs/PHASE_6_SUMMARY.md`](docs/PHASE_6_SUMMARY.md).
 
 ---
 
 ## Screenshots
 
-_Placeholder — added in a later phase (`docs/SCREENSHOTS.md`)._
+See [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) for the gallery (and how to capture your own).
 
 ---
 

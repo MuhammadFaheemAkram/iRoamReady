@@ -1,0 +1,71 @@
+name: iOS CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build & Test
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -switch /Applications/Xcode_16.app || sudo xcode-select -switch /Applications/Xcode.app
+
+      - name: Show versions
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes | grep -i ios || true
+
+      - name: Resolve a simulator destination
+        id: sim
+        run: |
+          # Pick the first available iPhone simulator name so CI isn't pinned to
+          # a device that may not exist on the runner image.
+          NAME=$(xcrun simctl list devices available | grep -Eo 'iPhone [0-9]+( Pro)?( Max)?' | head -1)
+          echo "name=${NAME:-iPhone 15}" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project RoamReady.xcodeproj \
+            -scheme RoamReady \
+            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
+            | xcpretty || xcodebuild build-for-testing \
+            -project RoamReady.xcodeproj \
+            -scheme RoamReady \
+            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}"
+
+      - name: Test
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project RoamReady.xcodeproj \
+            -scheme RoamReady \
+            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}"
+
+  lint:
+    name: SwiftLint (optional)
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run SwiftLint if configured
+        run: |
+          if [ -f .swiftlint.yml ]; then
+            brew install swiftlint
+            swiftlint --strict
+          else
+            echo "No .swiftlint.yml found — skipping."
+          fi

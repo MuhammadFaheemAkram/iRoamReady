@@ -14,7 +14,7 @@ struct SettingsTab: View {
 
     var body: some View {
         NavigationStack(path: $router.path) {
-            PlaceholderScreen(title: "Settings", systemImage: "gearshape", phase: "Phase 6")
+            SettingsView()
         }
         .environment(router)
     }

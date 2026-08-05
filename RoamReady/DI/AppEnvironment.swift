@@ -78,6 +78,7 @@ final class AppEnvironment {
         self.syncRepository = SyncRepositoryImpl(
             cityStore: cityStore,
             placeStore: placeStore,
+            itineraryStore: itineraryStore,
             metadataStore: metadataStore,
             cityRepository: cityRepo,
             placeRepository: placeRepo,

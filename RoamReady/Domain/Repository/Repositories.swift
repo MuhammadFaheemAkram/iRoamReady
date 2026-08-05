@@ -74,6 +74,9 @@ protocol SyncRepository {
     func syncAll() async throws
     /// Clear cached cities and unsaved places, preserving saved places.
     func clearCache() throws
+    /// Wipe everything (including saved places and itineraries) and re-seed from
+    /// the remote service. Used by Settings' "reset demo data".
+    func resetDemoData() async throws
 }
 
 @MainActor

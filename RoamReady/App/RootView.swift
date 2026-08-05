@@ -14,6 +14,8 @@ import SwiftUI
 /// Places) are pushed via the type-safe `Route` enum and are never tab roots.
 struct RootView: View {
     @Environment(AppEnvironment.self) private var environment
+    /// Mirrors the persisted appearance setting so the whole app follows it.
+    @State private var theme: AppTheme = .system
 
     var body: some View {
         TabView {
@@ -33,9 +35,16 @@ struct RootView: View {
                 .tabItem { Label(AppTab.settings.title, systemImage: AppTab.settings.systemImage) }
         }
         .tint(Theme.Color.accent)
+        .preferredColorScheme(theme.colorScheme)
         .task {
             // Seed first-launch demo data into SwiftData (no-ops once populated).
             await environment.bootstrap()
+        }
+        .task {
+            // Follow the persisted appearance setting app-wide.
+            for await settings in environment.settingsRepository.observeSettings() {
+                theme = settings.theme
+            }
         }
     }
 }
