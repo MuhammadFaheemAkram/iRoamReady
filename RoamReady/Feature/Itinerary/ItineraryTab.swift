@@ -13,7 +13,8 @@ struct ItineraryTab: View {
 
     var body: some View {
         NavigationStack(path: $router.path) {
-            PlaceholderScreen(title: "Itinerary", systemImage: "list.bullet.rectangle", phase: "Phase 5")
+            ItineraryView()
+                .navigationDestination(for: Route.self) { RouteDestination(route: $0) }
         }
         .environment(router)
     }

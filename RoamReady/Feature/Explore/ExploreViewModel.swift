@@ -44,6 +44,7 @@ final class ExploreViewModel {
     private var observeCities: ObserveCitiesUseCase?
     private var refreshCities: RefreshCitiesUseCase?
     private var observeSync: ObserveSyncStateUseCase?
+    private var observeConnectivity: ObserveConnectivityUseCase?
     private var isConfigured = false
 
     /// Begins observing the store and sync state. Runs for the lifetime of the
@@ -55,7 +56,8 @@ final class ExploreViewModel {
 
         async let citiesLoop: Void = runCitiesLoop()
         async let syncLoop: Void = runSyncLoop()
-        _ = await (citiesLoop, syncLoop)
+        async let connectivityLoop: Void = runConnectivityLoop()
+        _ = await (citiesLoop, syncLoop, connectivityLoop)
     }
 
     /// Refreshes cities from the remote service into the store. Errors are shown
@@ -77,6 +79,7 @@ final class ExploreViewModel {
         observeCities = ObserveCitiesUseCase(repository: environment.cityRepository)
         refreshCities = RefreshCitiesUseCase(repository: environment.cityRepository)
         observeSync = ObserveSyncStateUseCase(repository: environment.syncRepository)
+        observeConnectivity = ObserveConnectivityUseCase(monitor: environment.networkMonitor)
         isConfigured = true
     }
 
@@ -98,6 +101,13 @@ final class ExploreViewModel {
             state.lastSyncText = sync.lastSuccessfulSync.map {
                 RelativeTime.string(for: $0, relativeTo: Date())
             }
+        }
+    }
+
+    private func runConnectivityLoop() async {
+        guard let observeConnectivity else { return }
+        for await online in observeConnectivity() {
+            state.isOnline = online
         }
     }
 

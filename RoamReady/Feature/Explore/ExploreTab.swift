@@ -18,21 +18,9 @@ struct ExploreTab: View {
     var body: some View {
         NavigationStack(path: $router.path) {
             ExploreView()
-                .navigationDestination(for: Route.self) { route in
-                    destination(for: route)
-                }
+                .navigationDestination(for: Route.self) { RouteDestination(route: $0) }
         }
         .environment(router)
-    }
-
-    @ViewBuilder
-    private func destination(for route: Route) -> some View {
-        switch route {
-        case .cityDetail(let cityId):
-            CityDetailView(cityId: cityId)
-        case .places(let cityId):
-            PlacesView(cityId: cityId)
-        }
     }
 }
 

@@ -48,28 +48,14 @@ final class SyncRepositoryImpl: SyncRepository {
         self.clock = clock
     }
 
+    /// Sync state is derived from the local stores, sync metadata, and the
+    /// current connectivity snapshot — all read inside the observed fetch. It
+    /// re-emits on any store change. Live connectivity toggles are observed
+    /// separately by view models (via `ObserveConnectivityUseCase`) so this
+    /// stream stays purely store-driven and free of long-lived tasks.
     func observeSyncState() -> AsyncStream<SyncState> {
-        AsyncStream { continuation in
-            let id = UUID()
-            let emit: @MainActor () -> Void = { [weak self] in
-                guard let self else { return }
-                continuation.yield(self.currentState())
-            }
-
-            emit()
-            observer.addListener(id: id) { emit() }
-
-            // Connectivity changes are a second source of state updates.
-            let networkTask = Task { @MainActor [networkMonitor] in
-                for await _ in networkMonitor.isOnline {
-                    emit()
-                }
-            }
-
-            continuation.onTermination = { [weak self] _ in
-                networkTask.cancel()
-                Task { @MainActor in self?.observer.removeListener(id: id) }
-            }
+        makeObservedStream(observer: observer) { [weak self] in
+            self?.currentState() ?? .empty
         }
     }
 

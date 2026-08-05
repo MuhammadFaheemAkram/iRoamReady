@@ -44,6 +44,7 @@ final class PlacesViewModel {
     private var unsavePlace: UnsavePlaceUseCase?
     private var observeCity: ObserveCityDetailUseCase?
     private var observeSync: ObserveSyncStateUseCase?
+    private var observeConnectivity: ObserveConnectivityUseCase?
     private var isConfigured = false
     private var didInitialRefresh = false
 
@@ -62,7 +63,8 @@ final class PlacesViewModel {
         async let placesLoop: Void = runPlacesLoop()
         async let cityLoop: Void = runCityLoop()
         async let syncLoop: Void = runSyncLoop()
-        _ = await (placesLoop, cityLoop, syncLoop)
+        async let connectivityLoop: Void = runConnectivityLoop()
+        _ = await (placesLoop, cityLoop, syncLoop, connectivityLoop)
     }
 
     func refresh() async {
@@ -98,6 +100,7 @@ final class PlacesViewModel {
         unsavePlace = UnsavePlaceUseCase(repository: environment.placeRepository)
         observeCity = ObserveCityDetailUseCase(repository: environment.cityRepository)
         observeSync = ObserveSyncStateUseCase(repository: environment.syncRepository)
+        observeConnectivity = ObserveConnectivityUseCase(monitor: environment.networkMonitor)
         isConfigured = true
     }
 
@@ -123,6 +126,13 @@ final class PlacesViewModel {
         guard let observeSync else { return }
         for await sync in observeSync() {
             state.isOnline = sync.isOnline
+        }
+    }
+
+    private func runConnectivityLoop() async {
+        guard let observeConnectivity else { return }
+        for await online in observeConnectivity() {
+            state.isOnline = online
         }
     }
 

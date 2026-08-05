@@ -14,14 +14,7 @@ struct SavedTab: View {
     var body: some View {
         NavigationStack(path: $router.path) {
             SavedView()
-                .navigationDestination(for: Route.self) { route in
-                    switch route {
-                    case .cityDetail(let cityId):
-                        CityDetailView(cityId: cityId)
-                    case .places(let cityId):
-                        PlacesView(cityId: cityId)
-                    }
-                }
+                .navigationDestination(for: Route.self) { RouteDestination(route: $0) }
         }
         .environment(router)
     }

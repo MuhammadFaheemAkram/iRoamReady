@@ -18,4 +18,6 @@ enum Route: Hashable {
     case cityDetail(cityId: String)
     /// Places list for the given city id.
     case places(cityId: String)
+    /// Detail screen for a single itinerary.
+    case itineraryDetail(itineraryId: String)
 }

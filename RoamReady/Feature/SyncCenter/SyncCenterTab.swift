@@ -14,7 +14,7 @@ struct SyncCenterTab: View {
 
     var body: some View {
         NavigationStack(path: $router.path) {
-            PlaceholderScreen(title: "Sync Center", systemImage: "arrow.triangle.2.circlepath", phase: "Phase 5")
+            SyncCenterView()
         }
         .environment(router)
     }
