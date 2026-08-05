@@ -21,14 +21,6 @@
 		AA00000000000000000000A1 /* RoamReadyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RoamReadyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXTargetDependency section */
-		AA00000000000000000000AB /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 52F05A94302371DE00F9C9E5 /* RoamReady */;
-			targetProxy = AA00000000000000000000AA /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		52F05A97302371DE00F9C9E5 /* RoamReady */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -198,6 +190,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA00000000000000000000AB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 52F05A94302371DE00F9C9E5 /* RoamReady */;
+			targetProxy = AA00000000000000000000AA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		52F05A9E302371DF00F9C9E5 /* Debug */ = {

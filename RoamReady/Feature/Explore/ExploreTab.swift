@@ -17,7 +17,7 @@ struct ExploreTab: View {
 
     var body: some View {
         NavigationStack(path: $router.path) {
-            PlaceholderScreen(title: "Explore", systemImage: "map", phase: "Phase 3")
+            ExploreView()
                 .navigationDestination(for: Route.self) { route in
                     destination(for: route)
                 }
@@ -28,10 +28,10 @@ struct ExploreTab: View {
     @ViewBuilder
     private func destination(for route: Route) -> some View {
         switch route {
-        case .cityDetail:
-            PlaceholderScreen(title: "City Detail", systemImage: "building.2", phase: "Phase 3")
-                .navigationBarTitleDisplayMode(.inline)
+        case .cityDetail(let cityId):
+            CityDetailView(cityId: cityId)
         case .places:
+            // Full Places screen arrives in Phase 4.
             PlaceholderScreen(title: "Places", systemImage: "mappin.and.ellipse", phase: "Phase 4")
                 .navigationBarTitleDisplayMode(.inline)
         }

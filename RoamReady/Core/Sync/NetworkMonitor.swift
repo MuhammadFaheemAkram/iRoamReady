@@ -13,9 +13,9 @@ import Network
 /// offline-first demo, without any caller knowing the difference.
 protocol NetworkMonitor: Sendable {
     /// Emits the current online state immediately, then every change.
-    var isOnline: AsyncStream<Bool> { get }
+    nonisolated var isOnline: AsyncStream<Bool> { get }
     /// Synchronous snapshot of the latest known state.
-    var isCurrentlyOnline: Bool { get }
+    nonisolated var isCurrentlyOnline: Bool { get }
 }
 
 /// Production monitor backed by `NWPathMonitor`. Connectivity changes are

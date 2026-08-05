@@ -102,9 +102,10 @@ final class AppEnvironment {
     /// and a togglable fake network monitor for the offline demo.
     static func live() -> AppEnvironment {
         let monitor = FakeNetworkMonitor()
+        let service = ConnectivityAwareTravelService(wrapping: FakeTravelService(), monitor: monitor)
         return AppEnvironment(
             modelContainer: PersistenceController.makeContainer(inMemory: false),
-            service: FakeTravelService(),
+            service: service,
             networkMonitor: monitor,
             demoNetworkControl: monitor,
             settingsDefaults: .standard,
@@ -116,9 +117,13 @@ final class AppEnvironment {
     /// zero-latency service, and an isolated defaults suite.
     static func preview() -> AppEnvironment {
         let monitor = FakeNetworkMonitor()
+        let service = ConnectivityAwareTravelService(
+            wrapping: FakeTravelService(configuration: .init(artificialDelay: .zero)),
+            monitor: monitor
+        )
         return AppEnvironment(
             modelContainer: PersistenceController.makeContainer(inMemory: true),
-            service: FakeTravelService(configuration: .init(artificialDelay: .zero)),
+            service: service,
             networkMonitor: monitor,
             demoNetworkControl: monitor,
             settingsDefaults: UserDefaults(suiteName: "roamready.preview") ?? .standard,

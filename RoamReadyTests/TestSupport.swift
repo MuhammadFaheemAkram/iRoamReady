@@ -122,3 +122,15 @@ func firstValue<T>(of stream: AsyncStream<T>) async -> T? {
     }
     return nil
 }
+
+/// Polls `condition` on the main actor until it becomes true or the timeout
+/// elapses. Used to await asynchronous view-model state without fixed sleeps.
+@MainActor
+func waitUntil(timeout: Duration = .seconds(2), _ condition: @MainActor () -> Bool) async {
+    let clock = ContinuousClock()
+    let deadline = clock.now.advanced(by: timeout)
+    while !condition() {
+        if clock.now >= deadline { return }
+        try? await Task.sleep(for: .milliseconds(10))
+    }
+}

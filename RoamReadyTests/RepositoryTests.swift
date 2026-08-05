@@ -28,6 +28,20 @@ struct RepositoryTests {
         #expect(after?.map(\.name).sorted() == ["Paris", "Rome"])
     }
 
+    @Test("an already-open cities stream re-emits after a later refresh")
+    func liveReemission() async throws {
+        let world = TestWorld(cities: [Fixtures.cityDTO(id: "paris", name: "Paris")])
+        var iterator = world.cityRepository.observeCities().makeAsyncIterator()
+
+        let first = await iterator.next()
+        #expect(first?.isEmpty == true)
+
+        try await world.cityRepository.refreshCities()
+
+        let second = await iterator.next()
+        #expect(second?.count == 1)
+    }
+
     @Test("refreshPlaces writes places for a city into the store")
     func refreshPlacesWritesToStore() async throws {
         let world = TestWorld(
