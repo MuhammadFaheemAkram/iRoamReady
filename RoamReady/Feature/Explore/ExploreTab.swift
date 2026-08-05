@@ -30,10 +30,8 @@ struct ExploreTab: View {
         switch route {
         case .cityDetail(let cityId):
             CityDetailView(cityId: cityId)
-        case .places:
-            // Full Places screen arrives in Phase 4.
-            PlaceholderScreen(title: "Places", systemImage: "mappin.and.ellipse", phase: "Phase 4")
-                .navigationBarTitleDisplayMode(.inline)
+        case .places(let cityId):
+            PlacesView(cityId: cityId)
         }
     }
 }

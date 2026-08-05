@@ -13,7 +13,15 @@ struct SavedTab: View {
 
     var body: some View {
         NavigationStack(path: $router.path) {
-            PlaceholderScreen(title: "Saved", systemImage: "bookmark", phase: "Phase 4")
+            SavedView()
+                .navigationDestination(for: Route.self) { route in
+                    switch route {
+                    case .cityDetail(let cityId):
+                        CityDetailView(cityId: cityId)
+                    case .places(let cityId):
+                        PlacesView(cityId: cityId)
+                    }
+                }
         }
         .environment(router)
     }
